@@ -1,0 +1,12 @@
+{
+  "name": "ds-ia",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "express": "^5.1.0"
+  }
+}
