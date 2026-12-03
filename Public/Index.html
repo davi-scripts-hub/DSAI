@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS IA | DS HUB Development</title>
+
+<style>
+:root {
+  --bg:#070914;
+  --panel:#101629;
+  --panel2:#151e35;
+  --border:#263251;
+  --blue:#3979ff;
+  --purple:#9060ff;
+  --green:#42e6a1;
+  --text:#f4f6ff;
+  --muted:#8995b4;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+
+button,input,textarea {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.app {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:245px;
+  flex-shrink:0;
+  background:#0c1120;
+  border-right:1px solid var(--border);
+  padding:20px 15px;
+  display:flex;
+  flex-direction:column;
+}
+
+.brand {
+  font-size:28px;
+  font-weight:900;
+}
+
+.brand span {
+  color:var(--purple);
+}
+
+.tagline {
+  font-size:9px;
+  letter-spacing:1.6px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.newchat {
+  margin-top:25px;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  font-weight:bold;
+  background:linear-gradient(110deg,var(--blue),var(--purple));
+}
+
+.label {
+  color:#74819f;
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin:25px 0 10px;
+}
+
+.model {
+  background:var(--panel);
+  border:1px solid #202b45;
+  border-radius:9px;
+  padding:10px;
+  font-size:12px;
+}
+
+.dot {
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  margin-right:8px;
+}
+
+#history {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.history-item {
+  text-align:left;
+  background:transparent;
+  border:0;
+  color:#aeb8d0;
+  padding:8px;
+  border-radius:8px;
+  font-size:12px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.history-item:hover {
+  background:var(--panel2);
+}
+
+.sidebottom {
+  margin-top:auto;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+}
+
+header {
+  min-height:70px;
+  padding:14px 22px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header h3 {
+  font-size:15px;
+  margin:0;
+}
+
+header small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.online {
+  color:var(--green);
+  font-size:10px;
+  margin-left:7px;
+}
+
+.header-actions button {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  padding:9px 12px;
+  border-radius:9px;
+  font-size:12px;
+}
+
+.content {
+  flex:1;
+  overflow-y:auto;
+  width:100%;
+  max-width:950px;
+  margin:0 auto;
+  padding:25px 20px;
+}
+
+.welcome {
+  text-align:center;
+  margin:5vh auto 30px;
+}
+
+/* LOGO DS IA ORIGINAL */
+.logo {
+  width:145px;
+  height:145px;
+  border-radius:24px;
+  margin:auto;
+  overflow:hidden;
+  box-shadow:0 0 35px #3979ff45;
+}
+
+.logo img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.subtitle {
+  font-size:10px;
+  color:#a797ff;
+  letter-spacing:2px;
+  margin-top:13px;
+}
+
+.welcome h1 {
+  font-size:26px;
+  margin:18px 0 8px;
+}
+
+.welcome p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.pill {
+  display:inline-block;
+  border:1px solid var(--border);
+  border-radius:20px;
+  color:var(--muted);
+  font-size:10px;
+  padding:6px 10px;
+  margin:4px;
+}
+
+.pill.active {
+  color:var(--green);
+  border-color:#276c56;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  max-width:610px;
+  margin:25px auto;
+}
+
+.card {
+  text-align:left;
+  padding:16px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+}
+
+.card b {
+  font-size:13px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin:8px 0 0;
+}
+
+.messages {
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.message {
+  padding:14px 16px;
+  border-radius:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.65;
+  font-size:14px;
+}
+
+.user {
+  align-self:flex-end;
+  max-width:85%;
+  background:#1a2a50;
+  border:1px solid #2e467b;
+}
+
+.assistant {
+  align-self:stretch;
+  background:var(--panel);
+  border:1px solid var(--border);
+}
+
+.message-name {
+  font-size:10px;
+  letter-spacing:1px;
+  color:#a895ff;
+  margin-bottom:7px;
+  font-weight:bold;
+}
+
+.composer-wrap {
+  width:100%;
+  max-width:850px;
+  padding:10px 18px 7px;
+  margin:0 auto;
+}
+
+.composer {
+  display:flex;
+  gap:8px;
+  align-items:flex-end;
+  background:#11182b;
+  border:1px solid #354365;
+  border-radius:15px;
+  padding:9px;
+}
+
+textarea {
+  flex:1;
+  min-width:0;
+  resize:none;
+  max-height:150px;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:white;
+  padding:10px;
+  font-size:14px;
+}
+
+textarea::placeholder {
+  color:#7783a1;
+}
+
+.send {
+  border:0;
+  border-radius:10px;
+  padding:12px 16px;
+  background:linear-gradient(110deg,var(--blue),var(--purple));
+  color:white;
+  font-weight:bold;
+}
+
+.send:disabled {
+  opacity:.5;
+}
+
+.voice-btn {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--panel2);
+  color:white;
+  font-size:19px;
+  display:grid;
+  place-items:center;
+}
+
+.voice-btn.listening {
+  background:#8b2435;
+  border-color:#ff526d;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow:0 0 0 5px #ff526d25;
+  }
+}
+
+.note {
+  text-align:center;
+  color:#707d9d;
+  font-size:10px;
+  padding:9px;
+}
+
+.panel {
+  display:none;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  margin:15px 0;
+}
+
+.panel p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.panel input {
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#080e1d;
+  color:white;
+}
+
+.panel button {
+  background:var(--blue);
+  border:0;
+  color:white;
+  padding:10px 13px;
+  border-radius:8px;
+  margin-top:7px;
+}
+
+footer {
+  text-align:center;
+  color:#66728f;
+  font-size:10px;
+  padding:10px;
+}
+
+@media(max-width:650px) {
+  .sidebar {
+    width:62px;
+    padding:16px 7px;
+  }
+
+  .brand {
+    font-size:17px;
+  }
+
+  .tagline,.label,.model,.sidebottom,#history {
+    display:none;
+  }
+
+  .newchat {
+    font-size:0;
+    padding:12px;
+  }
+
+  .newchat:after {
+    content:"+";
+    font-size:19px;
+  }
+
+  header {
+    padding:12px;
+  }
+
+  header small {
+    font-size:9px;
+  }
+
+  .header-actions button {
+    font-size:10px;
+    padding:8px;
+  }
+
+  .content {
+    padding:17px 11px;
+  }
+
+  .welcome h1 {
+    font-size:22px;
+  }
+
+  .logo {
+    width:120px;
+    height:120px;
+  }
+
+  .cards {
+    grid-template-columns:1fr;
+  }
+
+  .composer-wrap {
+    padding:8px;
+  }
+
+  .composer {
+    gap:5px;
+    padding:7px;
+  }
+
+  .voice-btn {
+    width:39px;
+    height:39px;
+  }
+
+  .send {
+    padding:12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+
+  <div class="brand">DS<span> IA</span></div>
+
+  <div class="tagline">
+    THE INTELLIGENCE BEHIND DS HUB
+  </div>
+
+  <button class="newchat" id="newChat">
+    + Nova conversa
+  </button>
+
+  <div class="label">MODELO CONECTADO</div>
+
+  <div class="model">
+    <span class="dot"></span>
+    <span id="sidebarModel">Gemini</span>
+  </div>
+
+  <div class="label">HISTÓRICO</div>
+
+  <div id="history"></div>
+
+  <div class="sidebottom">
+    DS IA 1.0<br>
+    Assistente de desenvolvimento
+  </div>
+
+</aside>
+
+<main class="main">
+
+<header>
+  <div>
+    <h3>
+      DS IA
+      <span class="online">● INTERFACE ATIVA</span>
+    </h3>
+    <small>Central de desenvolvimento do DS HUB</small>
+  </div>
+
+  <div class="header-actions">
+    <button id="settingsButton">Configurações</button>
+  </div>
+</header>
+
+<section class="content" id="content">
+
+<div class="welcome" id="welcome">
+
+  <div class="logo">
+    <img src="ds-ia-logo.png" alt="Logo DS IA original">
+  </div>
+
+  <div class="subtitle">
+    DS HUB DEVELOPMENT SYSTEM
+  </div>
+
+  <h1>Bem-vindo à DS IA</h1>
+
+  <p>
+    Sua inteligência auxiliar para desenvolver seus projetos.
+  </p>
+
+  <div>
+    <span class="pill active">Gemini</span>
+    <span class="pill">Reconhecimento de voz</span>
+  </div>
+
+  <div class="cards">
+
+    <button class="card suggestion"
+      data-prompt="Analise este código Lua/Luau e identifique possíveis erros.">
+      <b>⌘ Analisar código Lua</b>
+      <p>Revisão, organização e identificação de problemas.</p>
+    </button>
+
+    <button class="card suggestion"
+      data-prompt="Ajude a estruturar os módulos do meu projeto Roblox Studio.">
+      <b>◈ Arquitetura do projeto</b>
+      <p>Separação da interface e dos módulos.</p>
+    </button>
+
+    <button class="card suggestion"
+      data-prompt="Ajude a desenvolver uma interface moderna para meu jogo no Roblox Studio.">
+      <b>▣ Interface e design</b>
+      <p>Menus, abas, botões e organização visual.</p>
+    </button>
+
+    <button class="card suggestion"
+      data-prompt="Explique como corrigir erros em um script Luau.">
+      <b>⚙ Depuração</b>
+      <p>Entenda erros e encontre soluções.</p>
+    </button>
+
+  </div>
+</div>
+
+<div id="messages" class="messages"></div>
+
+<div class="panel" id="settings">
+
+  <h3>Configurações da DS IA</h3>
+
+  <p>
+    Endereço do backend.
+    Se você iniciar pelo servidor incluído,
+    use o endereço padrão.
+  </p>
+
+  <input id="apiEndpoint" placeholder="/api/chat">
+
+  <button id="saveSettings">Salvar endereço</button>
+
+  <p id="settingsStatus"></p>
+
+  <p>
+    A chave Gemini fica no servidor,
+    nunca neste HTML.
+  </p>
+
+</div>
+
+</section>
+
+<div class="composer-wrap">
+
+  <form class="composer" id="chatForm">
+
+    <textarea
+      id="prompt"
+      rows="1"
+      placeholder="Converse com a DS IA..."
+      required>
+    </textarea>
+
+    <button
+      class="voice-btn"
+      id="voiceButton"
+      type="button"
+      title="Falar com a DS IA">
+      🎙
+    </button>
+
+    <button
+      class="send"
+      id="sendButton"
+      type="submit">
+      Enviar ↑
+    </button>
+
+  </form>
+
+  <div class="note" id="voiceNote">
+    DS IA • Gemini • Toque no microfone para falar
+  </div>
+
+</div>
+
+<footer>
+  As respostas podem conter erros.
+  Revise os códigos antes de utilizá-los.
+</footer>
+
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const messages = [];
+
+let chats = [];
+
+try {
+  chats = JSON.parse(
+    localStorage.getItem("dsia_chats") || "[]"
+  );
+} catch {
+  chats = [];
+}
+
+let endpoint =
+  localStorage.getItem("dsia_endpoint") || "/api/chat";
+
+
+function draw(role, text) {
+  const box = document.createElement("div");
+
+  box.className =
+    "message " +
+    (role === "assistant" ? "assistant" : "user");
+
+  if (role === "assistant") {
+    const name = document.createElement("div");
+
+    name.className = "message-name";
+    name.textContent = "DS IA • RESPOSTA";
+
+    box.appendChild(name);
+  }
+
+  const content = document.createElement("div");
+
+  content.textContent = text;
+
+  box.appendChild(content);
+
+  $("messages").appendChild(box);
+
+  $("content").scrollTop =
+    $("content").scrollHeight;
+}
+
+
+function redraw() {
+  $("messages").replaceChildren();
+
+  messages.forEach(message => {
+    draw(message.role, message.content);
+  });
+
+  $("welcome").style.display =
+    messages.length ? "none" : "block";
+}
+
+
+function historyRender() {
+  $("history").replaceChildren();
+
+  chats.forEach(chat => {
+    const button = document.createElement("button");
+
+    button.className = "history-item";
+    button.textContent = chat.title || "Conversa";
+
+    button.onclick = () => {
+      messages.splice(
+        0,
+        messages.length,
+        ...chat.messages
+      );
+
+      redraw();
+    };
+
+    $("history").appendChild(button);
+  });
+}
+
+
+function saveChat() {
+  if (!messages.length) return;
+
+  chats.unshift({
+    title:
+      messages.find(m => m.role === "user")
+        ?.content.slice(0, 35) || "Conversa",
+
+    messages: [...messages]
+  });
+
+  chats = chats.slice(0, 20);
+
+  try {
+    localStorage.setItem(
+      "dsia_chats",
+      JSON.stringify(chats)
+    );
+  } catch {}
+
+  historyRender();
+}
+
+
+async function sendMessage(text) {
+  if (!text.trim()) return;
+
+  const cleanText = text.trim();
+
+  messages.push({
+    role: "user",
+    content: cleanText
+  });
+
+  $("welcome").style.display = "none";
+
+  draw("user", cleanText);
+
+  $("sendButton").disabled = true;
+  $("sendButton").textContent = "...";
+
+  const waiting = document.createElement("div");
+
+  waiting.className = "message assistant";
+  waiting.textContent = "DS IA está pensando...";
+
+  $("messages").appendChild(waiting);
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        messages: messages
+      })
+    });
+
+    const data = await response
+      .json()
+      .catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || `Erro HTTP ${response.status}`
+      );
+    }
+
+    if (!data.answer) {
+      throw new Error(
+        "Backend não retornou uma resposta."
+      );
+    }
+
+    waiting.remove();
+
+    messages.push({
+      role: "assistant",
+      content: data.answer
+    });
+
+    draw("assistant", data.answer);
+
+    saveChat();
+
+  } catch (error) {
+    waiting.remove();
+
+    const errorMessage =
+      "Não consegui responder: " +
+      error.message +
+      "\n\nConfira se o servidor DS IA está iniciado " +
+      "e se a chave API está configurada no arquivo .env.";
+
+    messages.push({
+      role: "assistant",
+      content: errorMessage
+    });
+
+    draw("assistant", errorMessage);
+
+  } finally {
+    $("sendButton").disabled = false;
+    $("sendButton").textContent = "Enviar ↑";
+  }
+}
+
+
+$("chatForm").onsubmit = event => {
+  event.preventDefault();
+
+  const text = $("prompt").value;
+
+  $("prompt").value = "";
+
+  sendMessage(text);
+};
+
+
+$("newChat").onclick = () => {
+  messages.length = 0;
+  redraw();
+};
+
+
+document.querySelectorAll(".suggestion")
+  .forEach(button => {
+    button.onclick = () => {
+      sendMessage(button.dataset.prompt);
+    };
+  });
+
+
+$("settingsButton").onclick = () => {
+  const panel = $("settings");
+
+  panel.style.display =
+    panel.style.display === "block"
+      ? "none"
+      : "block";
+
+  $("apiEndpoint").value = endpoint;
+};
+
+
+$("saveSettings").onclick = () => {
+  endpoint =
+    $("apiEndpoint").value.trim() || "/api/chat";
+
+  localStorage.setItem(
+    "dsia_endpoint",
+    endpoint
+  );
+
+  $("settingsStatus").textContent =
+    "Endereço salvo neste navegador.";
+};
+
+
+$("prompt").onkeydown = event => {
+  if (
+    event.key === "Enter" &&
+    !event.shiftKey
+  ) {
+    event.preventDefault();
+
+    $("chatForm").requestSubmit();
+  }
+};
+
+
+// Reconhecimento de voz em português
+const voiceButton = $("voiceButton");
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+let recognition = null;
+let isListening = false;
+let voiceBaseText = "";
+
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+
+  recognition.lang = "pt-BR";
+  recognition.continuous = true;
+  recognition.interimResults = true;
+
+
+  recognition.onstart = () => {
+    isListening = true;
+
+    voiceButton.classList.add("listening");
+    voiceButton.textContent = "⏹";
+
+    $("voiceNote").textContent =
+      "DS IA • Ouvindo... toque para parar";
+  };
+
+
+  recognition.onresult = event => {
+    let recognizedText = "";
+
+    for (
+      let i = 0;
+      i < event.results.length;
+      i++
+    ) {
+      recognizedText +=
+        event.results[i][0].transcript;
+
+      if (event.results[i].isFinal) {
+        recognizedText += " ";
+      }
+    }
+
+    $("prompt").value =
+      voiceBaseText + recognizedText;
+
+    $("prompt").focus();
+  };
+
+
+  recognition.onerror = event => {
+    if (event.error === "not-allowed") {
+      alert(
+        "Permita o microfone nas configurações do navegador."
+      );
+    } else {
+      console.warn(event.error);
+    }
+  };
+
+
+  recognition.onend = () => {
+    isListening = false;
+
+    voiceButton.classList.remove("listening");
+    voiceButton.textContent = "🎙";
+
+    $("voiceNote").textContent =
+      "DS IA • Gemini • Toque no microfone para falar";
+  };
+
+
+  voiceButton.onclick = () => {
+    if (isListening) {
+      recognition.stop();
+      return;
+    }
+
+    voiceBaseText =
+      $("prompt").value.trim();
+
+    if (voiceBaseText) {
+      voiceBaseText += " ";
+    }
+
+    try {
+      recognition.start();
+    } catch (error) {
+      console.warn(error);
+    }
+  };
+
+} else {
+  voiceButton.disabled = true;
+
+  $("voiceNote").textContent =
+    "Reconhecimento de voz não suportado neste navegador.";
+}
+
+
+historyRender();
+redraw();
+</script>
+
+</body>
+</html>
